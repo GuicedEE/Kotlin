@@ -4,6 +4,13 @@
     <groupId>com.guicedee.modules.services</groupId><artifactId>mutiny-kotlin</artifactId>
     <name>Mutiny Kotlin coroutine extensions JPMS wrapper</name>
     <description>Unrelocated upstream coroutine adapters, excluding split-package convenience functions and their dependent builder.</description>
+
+    <scm>
+        <url>https://github.com/GuicedEE/Kotlin</url>
+        <connection>scm:git:https://github.com/GuicedEE/Kotlin.git</connection>
+        <developerConnection>scm:git:https://github.com/GuicedEE/Kotlin.git</developerConnection>
+    </scm>
+
     <properties><ignore.moditect>false</ignore.moditect><maven.jar.forceCreation>true</maven.jar.forceCreation></properties>
     <dependencies>
         <dependency><groupId>io.smallrye.reactive</groupId><artifactId>mutiny-kotlin</artifactId><optional>true</optional>
