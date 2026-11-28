@@ -12,13 +12,13 @@ its release is available; cloning this repository alone does not supply that bas
 
 ```xml
 <dependency>
-    <groupId>com.guicedee</groupId>
+    <groupId>guiced.net</groupId>
     <artifactId>kotlin</artifactId>
     <version>2.6.0</version>
 </dependency>
 ```
 
-For HTTP endpoints also add `com.guicedee:rest`. Continue using the normal GuicedEE bootstrap.
+For HTTP endpoints also add `guiced.net:rest`. Continue using the normal GuicedEE bootstrap.
 The Kotlin module registers its Guice bindings and shutdown hook through JPMS and
 `META-INF/services`. It adds Jackson 3's Kotlin module to the shared JSON mappers.
 
@@ -82,7 +82,7 @@ shutdown cancels all remaining owned work.
 
 ## Optional Mutiny support
 
-Use `com.guicedee:kotlin-mutiny:2.6.0` in place of the core `kotlin` dependency and
+Use `guiced.net:kotlin-mutiny:2.6.0` in place of the core `kotlin` dependency and
 `requires com.guicedee.kotlin.mutiny;` in your application descriptor. This opt-in module
 combines the managed runtime with the upstream Mutiny coroutine adapters:
 
@@ -101,7 +101,7 @@ null, so use nullable Kotlin result types where appropriate. The upstream `asFlo
 scope to upstream coroutine builders; their default global scope is not managed by GuicedEE.
 
 The upstream `mutiny-kotlin` JAR shares `io.smallrye.mutiny` with Mutiny core. To avoid a
-JPMS split package, `com.guicedee.modules.services:mutiny-kotlin` includes its coroutine
+JPMS split package, `guiced.net.services:mutiny-kotlin` includes its coroutine
 adapters without relocation and keeps the automatic module name `mutiny.kotlin` as an
 explicit module. Root-package convenience functions (`uni`, `multi`, tuple/failure helpers,
 `replaceWithUnit`) and the dependent `coroutines.multiSuspend` builder are excluded.
@@ -130,7 +130,7 @@ module my.application {
 
 Kotlin DTO constructors and default arguments need access for **both Jackson and Kotlin reflection**.
 The upstream coroutine JAR is an automatic module. The accompanying
-`com.guicedee.modules.services:vertx-lang-kotlin-coroutines` wrapper adds an explicit descriptor,
+`guiced.net.services:vertx-lang-kotlin-coroutines` wrapper adds an explicit descriptor,
 retaining its existing module name `vertx.lang.kotlin.coroutines`, classes and Kotlin metadata.
 Do not add the upstream JAR alongside the wrapper: they contain the same packages.
 
@@ -150,10 +150,10 @@ On Windows use `mvnw.cmd`. The reactor contains:
 
 | Directory | Artifact |
 | --- | --- |
-| `vertx-lang-kotlin-coroutines` | `com.guicedee.modules.services:vertx-lang-kotlin-coroutines` |
-| `runtime` | `com.guicedee:kotlin` |
-| `mutiny-kotlin` | `com.guicedee.modules.services:mutiny-kotlin` (upstream coroutine subset) |
-| `mutiny` | `com.guicedee:kotlin-mutiny` (optional integration) |
+| `vertx-lang-kotlin-coroutines` | `guiced.net.services:vertx-lang-kotlin-coroutines` |
+| `runtime` | `guiced.net:kotlin` |
+| `mutiny-kotlin` | `guiced.net.services:mutiny-kotlin` (upstream coroutine subset) |
+| `mutiny` | `guiced.net:kotlin-mutiny` (optional integration) |
 | `examples/basic` | Executable HTTP/event-bus example; excluded from deployment |
 
 Runtime tests cover suspension/context identity, concurrent scope isolation, retained caller
