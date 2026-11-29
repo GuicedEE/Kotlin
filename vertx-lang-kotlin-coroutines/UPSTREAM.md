@@ -1,7 +1,7 @@
 # Upstream component
 
 This artifact packages `io.vertx:vertx-lang-kotlin-coroutines`, using the version selected by
-the GuicedEE Vert.x BOM. No packages or bytecode are relocated; the Kotlin module metadata is
+the Guiced Vert.x BOM. No packages or bytecode are relocated; the Kotlin module metadata is
 preserved. The added descriptor keeps the upstream derived module name
 `vertx.lang.kotlin.coroutines` and makes its optional Vert.x Web dependency `requires static`.
 

@@ -1,7 +1,7 @@
 # Initial validation — 2026-11-15
 
 Validated on Windows with JDK 25, Maven wrapper 4.0.0-rc-7 and the locally installed
-GuicedEE 2.6.0 baseline. Platform 2.6.0 was not available from Maven Central at validation time.
+Guiced 2.6.0 baseline. Platform 2.6.0 was not available from Maven Central at validation time.
 This is local integration evidence, not a release-publication or hosted-CI result.
 
 | Check | Result |
@@ -9,7 +9,7 @@ This is local integration evidence, not a release-publication or hosted-CI resul
 | `mvnw.cmd -B -ntp verify` | Passed; all four reactor projects |
 | JUnit runtime tests | 10 passed, 0 failures/errors/skips |
 | Java module-path validation | Passed |
-| Actual GuicedEE application smoke | Passed: concurrent HTTP requests with scoped identity checks, event-bus reply, Kotlin JSON, service discovery |
+| Actual Guiced application smoke | Passed: concurrent HTTP requests with scoped identity checks, event-bus reply, Kotlin JSON, service discovery |
 | Lifecycle cancellation | Passed: application shutdown waits for suspended cleanup while the call scope remains active |
 | Full application `jlink` | Passed using the generated runtime dependency directory and application JAR |
 | Linked application smoke | Passed with the same HTTP/event-bus/lifecycle assertions |
@@ -43,7 +43,7 @@ class/metadata entries match Mutiny Kotlin 3.3.1 byte-for-byte. Split-package co
 classes and their dependent `MultiBuilders` classes are absent; the wrapper has an explicit
 `mutiny.kotlin` module descriptor.
 
-The Examples repository now contains `Kotlin/RestClient` and `Kotlin/Persistence`, each
+The Examples repository now contains `RestClient/Kotlin` and `Persistence/Kotlin`, each
 with Moditect and Maven jlink packaging. The complete seven-project Kotlin examples reactor
 passes `verify`, including three integration tests. Persistence uses PostgreSQL 17 with
 SCRAM authentication in a disposable Testcontainers database. It checks concurrent HTTP
@@ -64,11 +64,11 @@ distinguished from real I/O errors. All eight `ExplicitPersistenceScannerTest` t
 including missing/present runtime-image resources. The linked PostgreSQL application
 also exercises both fixes without JVM access flags.
 
-Reproduce the packaged integration checks from `GuicedEE/examples/Kotlin` using
-`python scripts/verify-integrations.py --check-shutdown-regression`. A custom Moditect
+Reproduce the packaged integration checks from `GuicedEE/examples` using
+`python Kotlin/scripts/verify-integrations.py --check-shutdown-regression`. A custom Moditect
 destination is selected with `--moditect-directory`. Results are saved under that project's
-`target/integration-verification-*`. The original Basic example's module-path and both
+`Kotlin/target/integration-verification-*`. The original Basic example's module-path and both
 launcher checks also pass after these changes.
 
-This remains local Windows/JDK 25 validation with locally installed GuicedEE 2.6.0 artifacts;
+This remains local Windows/JDK 25 validation with locally installed Guiced 2.6.0 artifacts;
 no Central publication or hosted-CI result is implied.

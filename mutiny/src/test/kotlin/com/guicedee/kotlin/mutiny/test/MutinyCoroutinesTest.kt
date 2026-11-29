@@ -36,7 +36,7 @@ class MutinyCoroutinesTest {
         IGuiceContext.loaderClasses["com.guicedee.client.services.lifecycle.IOnCallScopeEnter"] = emptySet()
         IGuiceContext.loaderClasses["com.guicedee.client.services.lifecycle.IOnCallScopeExit"] = emptySet()
         // Vert.x fixes the context-local registry when the runtime is created.
-        // The normal GuicedEE bootstrap registers CallScoper first; mirror that here.
+        // The normal Guiced bootstrap registers CallScoper first; mirror that here.
         CallScoper()
         vertx = Vertx.vertx()
         injector = Guice.createInjector(GuicedEEClientModule(), object : AbstractModule() {

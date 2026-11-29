@@ -1,10 +1,10 @@
-# GuicedEE Kotlin
+# Guiced Kotlin
 
 Thin Kotlin/JVM integration over Vert.x's `vertx-lang-kotlin-coroutines`. Guice owns injection,
-GuicedEE owns startup and shutdown, and annotated HTTP/event-bus methods return the existing
+Guiced owns startup and shutdown, and annotated HTTP/event-bus methods return the existing
 Vert.x `Future<T>` type. Suspending services can run inside those boundaries.
 
-This is initial development against **GuicedEE 2.7.0-SNAPSHOT**. These new artifacts have not been
+This is initial development against **Guiced 2.7.0-SNAPSHOT**. These new artifacts have not been
 published to Maven Central. The current platform baseline must be installed locally until
 its release is available; cloning this repository alone does not supply that baseline.
 
@@ -18,7 +18,7 @@ its release is available; cloning this repository alone does not supply that bas
 </dependency>
 ```
 
-For HTTP endpoints also add `guiced.net:rest`. Continue using the normal GuicedEE bootstrap.
+For HTTP endpoints also add `guiced.net:rest`. Continue using the normal Guiced bootstrap.
 The Kotlin module registers its Guice bindings and shutdown hook through JPMS and
 `META-INF/services`. It adds Jackson 3's Kotlin module to the shared JSON mappers.
 
@@ -46,7 +46,7 @@ class HelloResource @Inject constructor(private val coroutines: GuicedCoroutines
 ```
 
 Use upstream `io.vertx.kotlin.coroutines.coAwait` to await a Vert.x Future. The returned
-Future preserves the normal GuicedEE response, failure, and event-bus reply paths.
+Future preserves the normal Guiced response, failure, and event-bus reply paths.
 The [complete example](examples/basic) includes HTTP and event-bus consumers.
 
 ## Execution and ownership
@@ -60,7 +60,7 @@ shutdown always resolve the corresponding Future.
 * `start { ... }` returns `CoroutineCall<T>` with `future` and `cancel()`.
 * `shutdown()` rejects new calls, cancels owned jobs, and returns a Future that completes
   after their call-scope cleanup. It leaves the injected Vert.x runtime open.
-* The GuicedEE shutdown hook awaits cleanup before persistence pools and Vert.x teardown. The default limit is
+* The Guiced shutdown hook awaits cleanup before persistence pools and Vert.x teardown. The default limit is
   10 seconds, configured with `GUICEDEE_KOTLIN_SHUTDOWN_TIMEOUT_SECONDS` through `Environment`.
   `close()` is for non-event-loop lifecycle callers; use `shutdown()` asynchronously on an event loop.
 
@@ -71,7 +71,7 @@ The caller remains responsible for establishing isolated incoming request contex
 module does not replace the HTTP or event-bus dispatchers.
 
 Scoped work must remain on the owning Vert.x context. `Dispatchers.IO` and `Dispatchers.Default`
-do not carry GuicedEE scope. Use upstream `awaitBlocking` for isolated blocking operations;
+do not carry Guiced scope. Use upstream `awaitBlocking` for isolated blocking operations;
 do not use a context-bound Hibernate Reactive session concurrently or move it to another dispatcher.
 Coroutine cancellation is cooperative and does not guarantee cancellation of an underlying I/O operation.
 
@@ -98,7 +98,7 @@ fun customer(): Future<Customer> = coroutines.future {
 failure, and cancels the subscription when its coroutine is cancelled. A `Uni` can emit
 null, so use nullable Kotlin result types where appropriate. The upstream `asFlow`,
 `asMulti`, `asUni`, and Multi-await adapters are also available. Pass an owned coroutine
-scope to upstream coroutine builders; their default global scope is not managed by GuicedEE.
+scope to upstream coroutine builders; their default global scope is not managed by Guiced.
 
 The upstream `mutiny-kotlin` JAR shares `io.smallrye.mutiny` with Mutiny core. To avoid a
 JPMS split package, `guiced.net.services:mutiny-kotlin` includes its coroutine
@@ -110,11 +110,11 @@ the original `io.smallrye.reactive:mutiny-kotlin` alongside this wrapper.
 
 Hibernate transaction cancellation needs an additional ownership rule: cancelling a Uni
 subscription alone does not prove its asynchronous rollback/session cleanup is finished.
-The [persistence example](https://github.com/GuicedEE/Examples/tree/master/Kotlin/Persistence)
+The [persistence example](https://github.com/GuicedEE/Examples/tree/master/Persistence/Kotlin)
 runs transaction work as a child of the caller and awaits the enclosing Hibernate operation
 in `NonCancellable`, allowing cancellation to fail the work while awaiting rollback and close.
 No session is shared between parallel operations. The
-[REST-client example](https://github.com/GuicedEE/Examples/tree/master/Kotlin/RestClient)
+[REST-client example](https://github.com/GuicedEE/Examples/tree/master/RestClient/Kotlin)
 demonstrates ordinary `@Endpoint` injection and Future-returning REST methods.
 
 ## JPMS
@@ -136,9 +136,9 @@ Do not add the upstream JAR alongside the wrapper: they contain the same package
 
 ## Build and verify
 
-Prerequisites: JDK 25+, Python 3 for the runtime check, and the GuicedEE 2.7.0-SNAPSHOT platform artifacts.
+Prerequisites: JDK 25+, Python 3 for the runtime check, and the Guiced 2.7.0-SNAPSHOT platform artifacts.
 The wrapper pins Maven 4.0.0-rc-7. Kotlin compiler/stdlib/reflection are aligned at 2.4.21;
-coroutines use 1.11.0. Vert.x follows the GuicedEE BOM (5.2.3 in the initial baseline).
+coroutines use 1.11.0. Vert.x follows the Guiced BOM (5.2.3 in the initial baseline).
 Existing official Maven plugin versions are inherited.
 
 ```shell
@@ -158,7 +158,7 @@ On Windows use `mvnw.cmd`. The reactor contains:
 
 Runtime tests cover suspension/context identity, concurrent scope isolation, retained caller
 scopes, structured children, failures, cancellation, shutdown and Jackson data classes.
-The runtime script boots the actual GuicedEE example, checks concurrent HTTP requests and an
+The runtime script boots the actual Guiced example, checks concurrent HTTP requests and an
 event-bus reply, then shuts it down. With `--jlink`, it repeats the smoke test using a linked
 image built from the complete generated application module path. Logs and results are saved
 under `target/runtime-verification-*`.

@@ -9,7 +9,7 @@ import java.net.http.*;
 import java.time.Duration;
 import java.util.concurrent.TimeUnit;
 
-/** Runs actual GuicedEE discovery, HTTP and event-bus dispatch, then lifecycle shutdown. */
+/** Runs actual Guiced discovery, HTTP and event-bus dispatch, then lifecycle shutdown. */
 public final class Smoke {
     public static void main(String[] args) throws Exception {
         System.setProperty("HTTP_HOST", "127.0.0.1");

@@ -18,7 +18,7 @@ import java.util.concurrent.atomic.AtomicBoolean
  * Runs suspending application work on the injected Vert.x runtime and exposes ordinary Futures.
  * An active caller scope is retained synchronously. Calls without one get a fresh duplicated
  * Vert.x context and call scope. Scoped objects must remain on that context: Dispatchers.IO/Default
- * do not carry GuicedEE scope. Use Vert.x awaitBlocking for isolated blocking work.
+ * do not carry Guiced scope. Use Vert.x awaitBlocking for isolated blocking work.
  */
 @Singleton
 class GuicedCoroutines @Inject constructor(private val vertx: Vertx, private val scoper: CallScoper) : AutoCloseable {
@@ -34,7 +34,7 @@ class GuicedCoroutines @Inject constructor(private val vertx: Vertx, private val
     /** Cancellation is cooperative and does not promise to abort an underlying network operation. */
     @OptIn(ExperimentalCoroutinesApi::class)
     fun <T> start(block: suspend CoroutineScope.() -> T): CoroutineCall<T> = synchronized(lock) {
-        check(!closing) { "GuicedEE coroutine runtime is shutting down" }
+        check(!closing) { "Guiced coroutine runtime is shutting down" }
         val current = Vertx.currentContext()
         require(current == null || current.owner() === vertx) { "The current context belongs to another Vert.x runtime" }
         val retained = current != null && scoper.isStartedScope
@@ -81,7 +81,7 @@ class GuicedCoroutines @Inject constructor(private val vertx: Vertx, private val
         synchronized(lock) {
             if (!closing) {
                 closing = true
-                supervisor.cancel(CancellationException("GuicedEE is shutting down"))
+                supervisor.cancel(CancellationException("Guiced is shutting down"))
                 if (calls.isEmpty()) stopped.tryComplete()
             }
         }

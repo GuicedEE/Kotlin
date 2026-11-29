@@ -5,7 +5,7 @@ import com.guicedee.guicedinjection.GuiceApplication;
 import com.guicedee.client.utils.LogUtils;
 import org.apache.logging.log4j.Level;
 
-/** Starts the normal GuicedEE HTTP runtime; GET /kotlin/hello/world returns a Future-backed response. */
+/** Starts the normal Guiced HTTP runtime; GET /kotlin/hello/world returns a Future-backed response. */
 public final class Main {
     public static void main(String[] args) {
         GuiceApplication.run(() -> {
