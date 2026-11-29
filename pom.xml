@@ -42,7 +42,7 @@
         <dependency><groupId>guiced.net</groupId><artifactId>kotlin-mutiny</artifactId><version>${project.version}</version></dependency>
         <dependency><groupId>org.jetbrains.kotlin</groupId><artifactId>kotlin-bom</artifactId><version>${kotlin.version}</version><type>pom</type><scope>import</scope></dependency>
         <dependency><groupId>org.jetbrains.kotlinx</groupId><artifactId>kotlinx-coroutines-bom</artifactId><version>${kotlinx.coroutines.version}</version><type>pom</type><scope>import</scope></dependency>
-        <dependency><groupId>guiced.net</groupId><artifactId>bom</artifactId><version>${guicedee.version}</version><type>pom</type><scope>import</scope></dependency>
+        <dependency><groupId>guiced.net</groupId><artifactId>bom</artifactId><version>${guiced.version}</version><type>pom</type><scope>import</scope></dependency>
         <dependency><groupId>guiced.net</groupId><artifactId>kotlin</artifactId><version>${project.version}</version></dependency>
         <dependency><groupId>guiced.net.services</groupId><artifactId>vertx-lang-kotlin-coroutines</artifactId><version>${project.version}</version></dependency>
         <dependency><groupId>tools.jackson.module</groupId><artifactId>jackson-module-kotlin</artifactId><version>${jackson.version}</version></dependency>
