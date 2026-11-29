@@ -12,7 +12,10 @@ public final class Main {
             LogUtils.addHighlightedConsoleLogger(Level.DEBUG);
             IGuiceContext.registerModule("com.guicedee.kotlin.example");
             var config = IGuiceContext.instance().getConfig();
-            config.setClasspathScanning(true).setAnnotationScanning(true).setMethodInfo(true).setFieldInfo(true);
+            config.setClasspathScanning(true)
+                    .setAnnotationScanning(true)
+                    .setMethodInfo(true)
+                    .setFieldInfo(true);
         });
     }
 }
