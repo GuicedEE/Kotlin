@@ -1,0 +1,19 @@
+{
+  "reflection": [
+    {
+      "type": "com.guicedee.kotlin.GuicedCoroutines",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": ["io.vertx.core.Vertx", "com.guicedee.client.scopes.CallScoper"]
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "module": "kotlin.stdlib",
+      "glob": "**/*.kotlin_builtins"
+    }
+  ]
+}
