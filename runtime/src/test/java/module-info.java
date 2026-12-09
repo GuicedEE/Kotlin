@@ -1,6 +1,7 @@
 module com.guicedee.kotlin.test {
     requires com.guicedee.kotlin;
     requires com.guicedee.jsonrepresentation;
+    requires com.guicedee.guicedinjection;
     requires tools.jackson.databind;
     requires org.junit.jupiter.api;
 
