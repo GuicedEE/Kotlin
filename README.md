@@ -4,21 +4,19 @@ Thin Kotlin/JVM integration over Vert.x's `vertx-lang-kotlin-coroutines`. Guice 
 Guiced owns startup and shutdown, and annotated HTTP/event-bus methods return the existing
 Vert.x `Future<T>` type. Suspending services can run inside those boundaries.
 
-This is initial development against **Guiced 2.7.0-SNAPSHOT**. These new artifacts have not been
-published to Maven Central. The current platform baseline must be installed locally until
-its release is available; cloning this repository alone does not supply that baseline.
+Guiced Kotlin 2.7.0 is [available on Maven Central](https://repo.maven.apache.org/maven2/com/guicedee/kotlin/2.7.0/).
 
 ## Using it
 
 ```xml
 <dependency>
-    <groupId>guiced.net</groupId>
+    <groupId>com.guicedee</groupId>
     <artifactId>kotlin</artifactId>
-    <version>2.7.0-SNAPSHOT</version>
+    <version>2.7.0</version>
 </dependency>
 ```
 
-For HTTP endpoints also add `guiced.net:rest`. Continue using the normal Guiced bootstrap.
+For HTTP endpoints also add `com.guicedee:rest`. Continue using the normal Guiced bootstrap.
 The Kotlin module registers its Guice bindings and shutdown hook through JPMS and
 `META-INF/services`. It adds Jackson 3's Kotlin module to the shared JSON mappers.
 
@@ -82,7 +80,7 @@ shutdown cancels all remaining owned work.
 
 ## Optional Mutiny support
 
-Use `guiced.net:kotlin-mutiny:2.7.0-SNAPSHOT` in place of the core `kotlin` dependency and
+Use `com.guicedee:kotlin-mutiny:2.7.0` in place of the core `kotlin` dependency and
 `requires com.guicedee.kotlin.mutiny;` in your application descriptor. This opt-in module
 combines the managed runtime with the upstream Mutiny coroutine adapters:
 
@@ -101,7 +99,7 @@ null, so use nullable Kotlin result types where appropriate. The upstream `asFlo
 scope to upstream coroutine builders; their default global scope is not managed by Guiced.
 
 The upstream `mutiny-kotlin` JAR shares `io.smallrye.mutiny` with Mutiny core. To avoid a
-JPMS split package, `guiced.net.services:mutiny-kotlin` includes its coroutine
+JPMS split package, `com.guicedee.services:mutiny-kotlin` includes its coroutine
 adapters without relocation and keeps the automatic module name `mutiny.kotlin` as an
 explicit module. Root-package convenience functions (`uni`, `multi`, tuple/failure helpers,
 `replaceWithUnit`) and the dependent `coroutines.multiSuspend` builder are excluded.
@@ -130,13 +128,13 @@ module my.application {
 
 Kotlin DTO constructors and default arguments need access for **both Jackson and Kotlin reflection**.
 The upstream coroutine JAR is an automatic module. The accompanying
-`guiced.net.services:vertx-lang-kotlin-coroutines` wrapper adds an explicit descriptor,
+`com.guicedee.services:vertx-lang-kotlin-coroutines` wrapper adds an explicit descriptor,
 retaining its existing module name `vertx.lang.kotlin.coroutines`, classes and Kotlin metadata.
 Do not add the upstream JAR alongside the wrapper: they contain the same packages.
 
 ## Build and verify
 
-Prerequisites: JDK 25+, Python 3 for the runtime check, and the Guiced 2.7.0-SNAPSHOT platform artifacts.
+Prerequisites: JDK 25+, Python 3 for the runtime check, and the Guiced 2.7.0 platform artifacts.
 The wrapper pins Maven 4.0.0-rc-7. Kotlin compiler/stdlib/reflection are aligned at 2.4.21;
 coroutines use 1.11.0. Vert.x follows the Guiced BOM (5.2.3 in the initial baseline).
 Existing official Maven plugin versions are inherited.
@@ -150,10 +148,10 @@ On Windows use `mvnw.cmd`. The reactor contains:
 
 | Directory | Artifact |
 | --- | --- |
-| `vertx-lang-kotlin-coroutines` | `guiced.net.services:vertx-lang-kotlin-coroutines` |
-| `runtime` | `guiced.net:kotlin` |
-| `mutiny-kotlin` | `guiced.net.services:mutiny-kotlin` (upstream coroutine subset) |
-| `mutiny` | `guiced.net:kotlin-mutiny` (optional integration) |
+| `vertx-lang-kotlin-coroutines` | `com.guicedee.services:vertx-lang-kotlin-coroutines` |
+| `runtime` | `com.guicedee:kotlin` |
+| `mutiny-kotlin` | `com.guicedee.services:mutiny-kotlin` (upstream coroutine subset) |
+| `mutiny` | `com.guicedee:kotlin-mutiny` (optional integration) |
 | `examples/basic` | Executable HTTP/event-bus example; excluded from deployment |
 
 Runtime tests cover suspension/context identity, concurrent scope isolation, retained caller
