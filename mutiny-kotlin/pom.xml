@@ -1,6 +1,6 @@
 <project xmlns="http://maven.apache.org/POM/4.1.0">
     <modelVersion>4.1.0</modelVersion>
-    <parent><groupId>com.guicedee</groupId><artifactId>kotlin-parent</artifactId><version>2.7.0</version></parent>
+    <parent><groupId>com.guicedee</groupId><artifactId>kotlin-parent</artifactId><version>2.8.0-SNAPSHOT</version></parent>
     <groupId>com.guicedee.services</groupId><artifactId>mutiny-kotlin</artifactId>
     <name>Mutiny Kotlin coroutine extensions JPMS wrapper</name>
     <description>Unrelocated upstream coroutine adapters, excluding split-package convenience functions and their dependent builder.</description>
